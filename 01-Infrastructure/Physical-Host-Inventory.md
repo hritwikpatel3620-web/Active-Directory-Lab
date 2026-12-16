@@ -3,7 +3,7 @@
 ## Stage 1: Infrastructure Planning and Architecture
 ### Substep 1.1.1 — Physical Host Infrastructure
 
-**Status:** Host A inventory complete; Host B inventory pending  
+**Status:** Physical host inventory complete — both hosts verified  
 **Inspection date:** December 15, 2026  
 **Environment:** Personal, isolated enterprise training lab
 
@@ -23,9 +23,9 @@ flowchart TD
         A1 --> A2 --> A3 --> A4
     end
     subgraph B[Host B - Calgary Branch]
-        B1[Physical laptop: 32 GB RAM - user reported]
-        B2[Host OS and hardware pending verification]
-        B3[Planned VMware infrastructure]
+        B1[Physical laptop: Core Ultra 7 258V / 32 GB RAM]
+        B2[Windows 11 Home]
+        B3[VMware installation and operation pending verification]
         B4[Planned branch virtual machines]
         B1 --> B2 --> B3 --> B4
     end
@@ -118,27 +118,79 @@ No adapters were disabled, removed or reconfigured. The existence of virtual ada
 
 No intentional faults were introduced on the physical host. This is an inventory activity, not a completed troubleshooting exercise.
 
-## 8. Host B — pending verification
+## 8. Host B — verified inventory
 
-| Component | Status |
+| Category | Specification | Observed result |
+|---|---|---|
+| CPU | Model | Intel Core Ultra 7 258V |
+| CPU | Sockets | 1 |
+| CPU | Physical cores | 8 |
+| CPU | Logical processors | 8 |
+| CPU | Base speed | 2.20 GHz |
+| CPU | Hardware virtualization | Enabled |
+| CPU | L1 / L2 / L3 cache | 832 KB / 14.0 MB / 12.0 MB |
+| Memory | Installed RAM | 32.0 GB LPDDR5 (as displayed by Task Manager) |
+| Memory | Usable RAM | 31.5 GB |
+| Memory | Speed | 8533 MT/s |
+| Memory | Form factor | Row of chips |
+| Memory | Slots reported | 8 of 8 (not evidence of removable slots) |
+| Memory | Hardware reserved | 463 MB |
+| Storage | Disk type | NVMe SSD |
+| Storage | C: volume capacity | 951 GB (as displayed by Windows) |
+| Storage | C: free space | 820 GB |
+| Storage | C: used space | Approximately 131 GB |
+| Networking | Physical Wi-Fi adapter | Intel Wi-Fi 7 BE201 320 MHz |
+| Operating system | Edition | Windows 11 Home |
+| Operating system | Version | 26H2 (as displayed by winver) |
+| Operating system | Build | 26300.10253 (as displayed by winver) |
+| Hypervisor | VMware virtual adapters | Not visible; installation and configuration pending verification |
+
+### Resource utilization at inspection
+
+| Metric | Observed result |
 |---|---|
-| Installed RAM | 32 GB, user reported; verification pending |
-| Storage | 1 TB nominal, user reported; free capacity pending |
-| CPU and virtualization | Pending |
-| Network adapters | Pending |
-| Host OS | Pending |
+| CPU utilization | 57% |
+| CPU current speed | 2.20 GHz |
+| Memory in use | 17.1 GB |
+| Available memory | 14.5 GB |
+| Cached memory | 14.6 GB |
+| Committed memory | 21.2 / 33.5 GB |
+| Free C: volume capacity | Approximately 86.2% |
+
+### Host B network adapters
+
+| Adapter | Type | Observed status |
+|---|---|---|
+| Intel Wi-Fi 7 BE201 | Physical wireless | Connected |
+| Bluetooth Network Connection | Bluetooth PAN | Not connected |
+| VMware VMnet1 / VMnet8 | Virtual | Not visible in Network Connections |
+
+Both laptops appear connected to the same wireless network, but peer connectivity has not been tested. The absence of VMware adapters does not independently establish that VMware is uninstalled.
+
+### Combined resource baseline
+
+| Resource | Host A | Host B | Combined inventory |
+|---|---:|---:|---:|
+| Physical CPU cores | 14 | 8 | 22 |
+| Logical processors | 20 | 8 | 28 |
+| Installed RAM | 16 GB | 32 GB | 48 GB |
+| Available RAM at inspection | 6.6 GB | 14.5 GB | 21.1 GB |
+| C: volume capacity | 951 GB | 951 GB | 1902 GB |
+| C: free space | 587 GB | 820 GB | 1407 GB |
+
+These are separate physical hosts, not a shared compute or storage pool. Available resources fluctuate. Phase VM deployments and reserve host headroom. Final allocation, VMware version compatibility and actual networking will be validated in later substeps.
 
 ## 9. Evidence and progress
 
-The Host A values above were transcribed from five user-provided screenshots: CPU, Memory, This PC, Network Connections and About Windows. Original screenshots are not included because some contain personal account or network identifiers. Redact these identifiers before publishing any screenshots.
+The Host A and Host B values above were transcribed from five user-provided screenshots per host: CPU, Memory, This PC, Network Connections and About Windows. Original screenshots are not included because some contain personal account or network identifiers. Redact these identifiers before publishing any screenshots.
 
 - [x] Host A CPU and virtualization inventory
 - [x] Host A memory inventory
 - [x] Host A storage inventory
 - [x] Host A network adapter inventory
 - [x] Host A operating system inventory
-- [ ] Host B hardware and operating system inventory
-- [ ] Final two-host inventory validation
+- [x] Host B hardware and operating system inventory
+- [x] Final two-host inventory validation
 - [ ] Substep 1.1.2 — Hypervisor Infrastructure
 
-**Next action:** Inspect Host B in Task Manager > Performance > CPU. Do not mark Substep 1.1.1 complete until both hosts are inventoried.
+**Next action:** Begin Substep 1.1.2 — Hypervisor Infrastructure. Both physical host inventories are complete; VMware compatibility and functional tests are still pending.

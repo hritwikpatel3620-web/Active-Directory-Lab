@@ -182,7 +182,7 @@ These are separate physical hosts, not a shared compute or storage pool. Availab
 
 ## 9. Evidence and progress
 
-The Host A and Host B values above were transcribed from five user-provided screenshots per host: CPU, Memory, This PC, Network Connections and About Windows. Original screenshots are not included because some contain personal account or network identifiers. Redact these identifiers before publishing any screenshots.
+The Host A and Host B values above were transcribed from five user-provided screenshots per host: CPU, Memory, This PC, Network Connections and About Windows. Selected screenshot excerpts are included below; full original screenshots are withheld because some contain personal account or network identifiers.
 
 - [x] Host A CPU and virtualization inventory
 - [x] Host A memory inventory
@@ -194,3 +194,11 @@ The Host A and Host B values above were transcribed from five user-provided scre
 - [ ] Substep 1.1.2 — Hypervisor Infrastructure
 
 **Next action:** Begin Substep 1.1.2 — Hypervisor Infrastructure. Both physical host inventories are complete; VMware compatibility and functional tests are still pending.
+
+## Screenshot evidence
+
+The following image contains cropped excerpts of the original validation screenshots, with host labels added and converted to monochrome for compactness. Personal identifiers and unrelated screen areas are omitted.
+
+![CPU, virtualization, installed RAM and free storage on both hosts](evidence/physical-host-evidence.png)
+
+*CPU, virtualization, installed RAM and free storage on both hosts.*

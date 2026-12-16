@@ -114,7 +114,7 @@ This was a guided diagnosis of an expected blank-VM condition, not a repaired fa
 
 ## 8. Evidence and completion
 
-Source: user-provided screenshots of About dialogs, update notification, services, network connections, VM wizard and boot console, plus user confirmation of installation and power-off. Original screenshots, hostnames, account details, Wi-Fi identifiers and personal paths are excluded from this public repository.
+Source: user-provided screenshots of About dialogs, update notification, services, network connections, VM wizard and boot console, plus user confirmation of installation and power-off. Selected screenshot excerpts are included below; full original screenshots, hostnames, account details, Wi-Fi identifiers and personal paths are excluded from this public repository.
 
 - [x] Verify hardware virtualization on both hosts
 - [x] Verify matching Workstation version and build
@@ -128,3 +128,11 @@ Source: user-provided screenshots of About dialogs, update notification, service
 - [ ] Resolve and revalidate boot-media condition during OS installation
 
 **Next:** Substep 1.1.3 — Virtual Machines. Reuse VmTest01 to inspect virtual hardware; no new VM creation is required for that inspection.
+
+## Screenshot evidence
+
+The following image contains cropped excerpts of the original validation screenshots, with host labels added and converted to monochrome for compactness. Personal identifiers and unrelated screen areas are omitted.
+
+![Workstation version and UEFI power-on test on both hosts](evidence/hypervisor-evidence.png)
+
+*Workstation version and UEFI power-on test on both hosts.*
